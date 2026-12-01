@@ -1524,12 +1524,12 @@ let zoom = null, zoomed = false; const zLook = new THREE.Vector3();
 function camLook(){ const d = new THREE.Vector3(); camera.getWorldDirection(d); return camera.position.clone().addScaledVector(d, camera.position.distanceTo(target)); }
 function zoomTo(id){ const o = placed.find(x => x.userData.id === id) || gifts.find(x => x.userData.id === id); if (!o) return; const p = new THREE.Vector3(); (o.children[0] || o).getWorldPosition(p);
   const dir = camera.position.clone().sub(p).normalize(), far = o.userData.gift ? 2.6 : 2.0; zoom = { t0:performance.now(), fromP:camera.position.clone(), fromL:camLook(), toP:p.clone().addScaledVector(dir, far), toL:p.clone().add(new THREE.Vector3(0, -far * .17, 0)), dur:650 }; zoomed = true; }
-// 窓をのぞく：窓をさわると、窓の前まで寄って外をながめる。どこかをさわると戻る
+// 窓をのぞく：窓をさわると、窓の前まで寄って外をながめる。左下の「おへや」ボタンで戻る
 let peek = false;
 // 遠くほどかすむ空気（町が遠く、大きく見えるように）。のぞいている間だけ
 const peekFog = new THREE.FogExp2('#1c2648', .012);
 function peekWindow(){ if (zoomed || view || !GARDEN()) return; peek = true; opts.onPeek && opts.onPeek(true); peekFog.color.set(isNight ? '#1c2446' : '#cfd9e8'); scene.fog = peekFog; village.visible = true; oldTrees.visible = false; fpCheck(); fpEarly(); const px = WX, toP = new THREE.Vector3(px - .2, 3.2, OUT_Z - .6), toL = new THREE.Vector3(px, -16, OUT_Z - 27);
-  zoom = { t0:performance.now(), fromP:camera.position.clone(), fromL:camLook(), toP, toL, dur:800, fromF:camera.fov, toF:Math.min(78, 52 / Math.min(1, camera.aspect + .25)) }; zoomed = true; if (window.kajiToast && !editOn) setTimeout(() => { if (peek && !editOn) window.kajiToast('どこかをさわるともどるよ'); }, 900); }
+  zoom = { t0:performance.now(), fromP:camera.position.clone(), fromL:camLook(), toP, toL, dur:800, fromF:camera.fov, toF:Math.min(78, 52 / Math.min(1, camera.aspect + .25)) }; zoomed = true; if (window.kajiToast && !editOn) setTimeout(() => { if (peek && !editOn) { let n = 0; try { n = +(localStorage.getItem('kaji_peekhint') || 0); if (n < 3) localStorage.setItem('kaji_peekhint', n + 1); } catch (e) {} if (n < 3) window.kajiToast('左下の「おへや」でもどれるよ'); } }, 900); }
 function zoomOut(){ if (!zoomed) return; zoomed = false; const wasPeek = peek; peek = false; if (wasPeek) opts.onPeek && opts.onPeek(false); if (wasPeek) scene.fog = null; if (wasPeek) setTimeout(() => { if (!peek) village.visible = false; }, 600); const keepP = camera.position.clone(), keepL = camLook(), keepF = camera.fov; camera.fov = 32; placeCamera(); const toP = camera.position.clone(); camera.position.copy(keepP); camera.lookAt(keepL); zoom = { t0:performance.now(), fromP:keepP, fromL:keepL, toP, toL:target.clone(), dur:550, end:true, ...(wasPeek ? { fromF:keepF, toF:32 } : {}) }; if (wasPeek){ camera.fov = keepF; camera.updateProjectionMatrix(); } }
 function stepZoom(now){ if (!zoom) return; const t = Math.min(1, (now - zoom.t0) / zoom.dur), k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   camera.position.lerpVectors(zoom.fromP, zoom.toP, k); zLook.lerpVectors(zoom.fromL, zoom.toL, k); camera.lookAt(zLook); if (zoom.toF){ camera.fov = zoom.fromF + (zoom.toF - zoom.fromF) * k; camera.updateProjectionMatrix(); } if (t >= 1){ if (zoom.end) placeCamera(); zoom = null; } }
@@ -1581,7 +1581,7 @@ const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
 // ツリーを指で回す（タップとドラッグを区別）
 let drag = null, spin = 0; const cv = renderer.domElement; cv.style.touchAction = 'none';
 cv.addEventListener('pointerdown', e => { if (view){ viewDown(e); return; } if (zoomed){ if (peek){ cv.setPointerCapture(e.pointerId); if (editOn){ editDown(e); return; }
-      // 庭をのぞいている時：長押しで庭の家具をつかむ、ふつうにさわると部屋にもどる
+      // 庭をのぞいている時：長押しで庭の家具をつかむ、ふつうにさわっても何もしない
       const pp = peekPress = { x:e.clientX, y:e.clientY, moved:false }, pt = { clientX:e.clientX, clientY:e.clientY }; clearTimeout(lpTimer);
       lpTimer = setTimeout(() => { if (peekPress !== pp || pp.moved || editOn || !opts.onLongPress) return; if (!pickInst(pt)) return; peekPress = null; opts.onLongPress(); if (editOn) editDown(pt); }, 450); return; } opts.onZoomTap && opts.onZoomTap(); return; } if (editOn){ cv.setPointerCapture(e.pointerId); editDown(e); return; } drag = { x:e.clientX, y:e.clientY, last:e.clientX, t:performance.now(), moved:false, onTree:false }; spin = 0; cv.setPointerCapture(e.pointerId);
   // 長押し（指を動かさずに0.45秒）で、その家具をつかんだまま もようがえ に入る

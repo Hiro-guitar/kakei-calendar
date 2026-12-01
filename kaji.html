@@ -5267,7 +5267,7 @@ document.addEventListener('click', e => {
     case 'devseason': { try { if (el.dataset.v) localStorage.setItem('kaji_dev_season', el.dataset.v); else localStorage.removeItem('kaji_dev_season'); } catch (e) {} toast('切り替えたよ。読みこみなおすね'); setTimeout(() => location.reload(), 700); break; }
     case 'devhouse': { try { if (el.dataset.v === '') localStorage.removeItem('kaji_dev_house'); else localStorage.setItem('kaji_dev_house', el.dataset.v); } catch (e) {} HOUSE_C = null; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('go', b === el)); el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('ghost', b !== el)); render(); syncRoom(); toast('おうちの段階を切り替えたよ'); break; }
     case 'roomswitch': case 'roomgo2': { try { localStorage.setItem('kaji_room', (el.dataset.act === 'roomgo2' || curRoom() === 1) ? '2' : '1'); } catch (e) {} closeSheet(); if (ROOM && ROOM.peeking && ROOM.peeking()) ROOM.zoomOut(); render(); syncRoom(); toast(curRoom() === 2 ? '2つめの部屋だよ' : '1つめの部屋だよ'); break; }
-    case 'gardengo': closeSheet(); setTimeout(() => { if (ROOM && ROOM.peekGarden){ ROOM.peekGarden(); setTimeout(() => toast('左下の「おへや」でもどれるよ'), 1800); } }, 350); break;
+    case 'gardengo': closeSheet(); setTimeout(() => { if (ROOM && ROOM.peekGarden) ROOM.peekGarden(); }, 350); break;
     case 'icondone': try { localStorage.setItem('kaji_iconver', ICON_VER); } catch (e) {} closeSheet(); break;
     case 'menu': { const m = $('menupop'); if (m && m.classList.contains('open')) menuClose(); else menuOpen(); break; }
     case 'mymenu': menuClose(); if (tab !== 'today'){ tab = 'today'; render(); } setTimeout(moyouSheet, 300); break;
