@@ -388,6 +388,9 @@ const fpNow = () => { if (window.KAJI_FPNOW != null) return window.KAJI_FPNOW; c
 const anShadowM = new THREE.MeshBasicMaterial({ map:canvasTex(64, 64, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(40,50,80,.38)'); r.addColorStop(.6, 'rgba(40,50,80,.16)'); r.addColorStop(1, 'rgba(40,50,80,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }), transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-3 });
 const fpTrails = [], fpOvKey = 'kaji_fp_ov';
 const fpOvLoad = day => { try { const o = JSON.parse(localStorage.getItem(fpOvKey) || '{}'); return o.d === day ? o.ov || {} : {}; } catch (e) { return {}; } };
+// その日の予定の動物がもう来おわっていても、のぞいた時は追加でだれかが来る（その日のうちは足あとも残る）
+const fpExKey = 'kaji_fp_ex', fpExLoad = day => { try { const o = JSON.parse(localStorage.getItem(fpExKey) || '{}'); return o.d === day ? o.ex || [] : []; } catch (e) { return []; } };
+const fpExAdd = (day, it) => { try { const ex = fpExLoad(day); ex.push(it); localStorage.setItem(fpExKey, JSON.stringify({ d:day, ex })); } catch (e) {} };
 const fpOvSave = (day, i, t) => { try { const ov = fpOvLoad(day); ov[i] = t; localStorage.setItem(fpOvKey, JSON.stringify({ d:day, ov })); } catch (e) {} };
 function trailAt(tr, d){ const c = tr.cum, P = tr.pts; let lo = 0, hi = c.length - 1; d = Math.max(0, Math.min(tr.len, d)); while (hi - lo > 1){ const m = (lo + hi) >> 1; if (c[m] < d) lo = m; else hi = m; }
   const f = (d - c[lo]) / Math.max(1e-6, c[hi] - c[lo]), x = P[lo][0] + (P[hi][0] - P[lo][0]) * f, z = P[lo][1] + (P[hi][1] - P[lo][1]) * f; return [x, z, P[hi][0] - P[lo][0], P[hi][1] - P[lo][1]]; }
@@ -417,13 +420,15 @@ function fpPose(tr, d, idle = -1){ const A = tr.A, pre = tr.v * .9; let [x, z, d
   if (tr.type === 'bird'){ if (d < 0) fly = -d / pre; else if (d > tr.len){ fly = (d - tr.len) / pre; const n = Math.hypot(dx, dz) || 1; x += dx / n * (d - tr.len); z += dz / n * (d - tr.len); } }
   const gy = Math.max(.55, terH(x, z)); A.g.position.set(WX + x, gy + fly * 1.3, OUT_Z - z); A.g.rotation.y = Math.atan2(dx, -dz);
   const ph = d / tr.stride * Math.PI, fr = ((d / tr.stride) % 1 + 1) % 1, hp = fly > 0 ? 0 : Math.sin(fr * Math.PI); A.anim(ph, fr, hp); if (A.look) A.look(0, 0); }
-// のぞいていると、しばらくして次の動物が少し早めにやってくる（見られるように）
-let fpEarlyT = 0; function fpEarly(){ clearTimeout(fpEarlyT); fpEarlyT = setTimeout(() => { if (!peek) return; const now = fpNow(), nx = fpTrails.filter(t => t.t > now).sort((a, b) => a.t - b.t)[0]; if (!nx) return; nx.t = now + 300; fpOvSave(fpCur, nx.idx, nx.t); }, 2500 + Math.random() * 5000);
+// のぞくと、毎回かならず動物がやってくる（次の予定の動物を早める。もう予定がなければ追加で呼ぶ）
+let fpEarlyT = 0; function fpEarly(){ clearTimeout(fpEarlyT); fpEarlyT = setTimeout(() => { if (!peek) return; const now = fpNow(), nx = fpTrails.filter(t => t.t > now).sort((a, b) => a.t - b.t)[0];
+    if (!nx){ if (fpTrails.some(t => t.A)) return; const ty = Object.keys(FPT); fpExAdd(fpCur, [ty[(Math.random() * ty.length) | 0], ((Math.random() * 1e6) | 0) + 1, now + 300]); buildFootprints(fpCur); return; }
+    nx.t = now + 300; fpOvSave(fpCur, nx.idx, nx.t); }, 1500 + Math.random() * 2500);
   // 次に来る動物の形は先に作っておく（来た瞬間にカクッとしないように）
   setTimeout(() => { if (!peek) return; const now = fpNow(), nx = fpTrails.filter(t => t.t > now - 2000).sort((a, b) => a.t - b.t)[0]; if (nx) try { const A = buildAnimal(nx.type); disposeKeep(A.g); } catch (e) {} }, 600); }
 function disposeKeep(g){ g.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.dispose && m.dispose()); }); }
 function buildFootprints(day){ while (fpGroup.children.length){ const c = fpGroup.children.pop(); c.geometry.dispose(); } for (const tr of fpTrails) if (tr.A){ outside.remove(tr.A.g); disposeKeep(tr.A.g); } fpTrails.length = 0; const ov = fpOvLoad(day);
-  fpPick(day).forEach(([type, seed, at0], idx) => { const at = ov[idx] != null ? ov[idx] : at0; const [tex, size, mode, stride] = FPT[type], R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(seed * 7919 + 13);
+  [...fpPick(day), ...fpExLoad(day)].forEach(([type, seed, at0], idx) => { const at = ov[idx] != null ? ov[idx] : at0; const [tex, size, mode, stride] = FPT[type], R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(seed * 7919 + 13);
     const mat = fpMats[type] || (fpMats[type] = new THREE.MeshBasicMaterial({ map:tex, transparent:true, opacity:.6, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2 }));
     // 庭を横切る道すじ（はしからはしへ、ゆるく曲がる）
     const side = R() < .5 ? -1 : 1, short = type === 'bird', x0 = side * (short ? .6 + R() * 1.2 : 3.4), x1 = -side * (short ? .2 + R() * 1.4 : 3.4) , z0 = 1.4 + R() * 2.6, z1 = 1.4 + R() * 2.6, cx = (R() - .5) * 2.4, cz = 1.2 + R() * 3;
