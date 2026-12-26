@@ -10,7 +10,7 @@ import { buildTown, buildSleigh } from './kaji-out3d.js';
 /* ---------- 家具の一覧（アドベントで手に入る） ---------- */
 export const FURN_SLOTS = [['wallpaper', '壁紙'], ['flooring', '床'], ['topper', 'ツリーのてっぺん'], ['treelights', 'ツリーの電球'], ['garland', 'ツリーのモール'], ['fireplace', '暖炉'], ['stockings', 'くつした'], ['mantel', '暖炉の上のかざり'], ['wall', '壁かざり'], ['curtain', 'カーテン'], ['wintop', '窓の上のかざり'], ['sill', '窓辺のかざり'], ['outside', '窓の外'],
   ['shelf', '棚・時計'], ['sofa', 'ソファ・ベンチ'], ['lamp', 'あかり'], ['table', 'テーブル・いす'], ['rug', 'ラグ'], ['toys', 'おもちゃ'], ['treebase', 'ツリーの足もと'], ['special', 'クリスマスの特別'],
-  ['plant', 'グリーン'], ['zakka', 'こもの'], ['seat', 'クッション・いす'], ['wall2', 'かべの小物'], ['xzakka', 'クリスマスのこもの'], ['xwall', 'クリスマスのかべかざり'], ['garden', 'ベランダのもの'], ['xgarden', 'クリスマスのベランダかざり']];
+  ['plant', 'グリーン'], ['zakka', 'こもの'], ['seat', 'クッション・いす'], ['wall2', 'かべの小物'], ['xzakka', 'クリスマスのこもの'], ['xwall', 'クリスマスのかべかざり'], ['garden', 'ベランダのもの'], ['xgarden', 'クリスマスのベランダかざり'], ['ngarden', 'おしょうがつのベランダかざり']];
 const NAMES = {
   wallpaper:['雪の結晶の赤い壁紙', 'ヒイラギのストライプ壁紙', '金の星のみどりの壁紙', '障子の壁紙', 'クリーム色の壁紙'], flooring:['ジンジャークッキーの床', 'タータンチェックのじゅうたん', 'キャンディの市松タイル', 'たたみ', '木の床'],
   topper:['金の星', '雪の結晶', '赤いリボン'], treelights:['カラフルな電球', 'あたたかい白の電球', '雪玉ライト'], garland:['金のモール', '銀のモール', '赤と白のビーズ'],
@@ -22,7 +22,7 @@ const NAMES = {
   plant:['モンステラ', 'サボテン', 'パキラ', 'ポトスのつり鉢', 'オリーブの木', '多肉植物の寄せ植え'], zakka:['つみき', '地球儀', '本の山', 'ラジオ', '金魚鉢', 'レコードプレーヤー', 'ねこのクッション'],
   xzakka:['そり', '汽車の置物', 'トナカイの置物', '大きなくるみ割り人形', 'おかしの家', 'サンタのブーツ', 'クリスマスのオルゴール', '大きなランタン', 'ポインセチアの大鉢', '天使の置物', 'プレゼントの山', '白いミニツリー'],
   xwall:['ヒイラギのガーランド', 'くつしたのガーランド', 'クリスマスカードのかざり', 'ベルのかざり', '松ぼっくりのリース'],
-  garden:['雪のランタン', '小鳥のえさ台', '薪の山', '雪のくま', '電飾の小さなもみの木', '赤いポスト', '雪のベンチ', '街灯'], xgarden:['光るトナカイ', 'イルミネーションのアーチ', '雪だるまの家族', 'ベランダのクリスマスツリー'],
+  garden:['雪のランタン', '小鳥のえさ台', '薪の山', '雪のくま', '電飾の小さなもみの木', '赤いポスト', '雪のベンチ', '街灯'], xgarden:['光るトナカイ', 'イルミネーションのアーチ', '雪だるまの家族', 'ベランダのクリスマスツリー'], ngarden:['門松', 'しめ縄', '雪の鏡もち', '雪うさぎ', '羽子板とはね', 'まわるこま', 'たこ', 'ひつじの置物'],
   seat:['ビーズクッション', 'まるいスツール', 'クッションの山'], wall2:['まるい鏡', '旗のガーランド', '写真フレーム', 'ドライフラワーのスワッグ', 'マグの棚', 'はと時計'],
 };
 export const FURN_ITEMS = [], FURN_BY = {};
@@ -33,7 +33,7 @@ export const FLOOR_SLOTS = ['fireplace', 'shelf', 'sofa', 'lamp', 'table', 'toys
 // ふくびきで当たる家具（XKUJI はクリスマスふくびき：12/25までの期間限定）
 export const KUJI_SLOTS = ['plant', 'zakka', 'seat', 'wall2', 'garden'], XKUJI_SLOTS = ['xzakka', 'xwall', 'xgarden'];
 // 庭のもの：窓の外の庭に自由に置ける。はじめから持っているもの・アドベントで届くもの・ふくびきで当たるもの
-export const GARDEN_SLOTS = ['garden', 'xgarden'], START_FURN = ['garden_a', 'garden_b', 'xgarden_d', 'wallpaper_e', 'flooring_e', 'rug_e'];
+export const GARDEN_SLOTS = ['garden', 'xgarden', 'ngarden'], START_FURN = ['garden_a', 'garden_b', 'xgarden_d', 'wallpaper_e', 'flooring_e', 'rug_e'];
 export const TREE_PARTS = ['wallpaper', 'flooring', 'topper', 'treelights', 'garland']; // 1つめは最初から持っている
 export const ADVENT = Array.from({ length:50 }, () => []); // 11/19〜12/25がクリスマス、12/26〜1/7が年末年始
 FIRST.forEach((s, i) => ADVENT[i].push(s + '_a')); { const rest = [...FIRST.map(s => s + '_b'), 'wallpaper_b', 'topper_b', 'flooring_b', 'garland_b', 'treelights_b', ...FIRST.map(s => s + '_c'), 'wallpaper_c', 'topper_c', 'flooring_c', 'garland_c', 'treelights_c']; rest.forEach((k, i) => ADVENT[15 + Math.floor(i * 21 / rest.length)].push(k)); } ADVENT[36].push('special_a');
@@ -41,6 +41,8 @@ FIRST.forEach((s, i) => ADVENT[i].push(s + '_a')); { const rest = [...FIRST.map(
 // テーブル（物を置ける）は早めに：「テーブルとクッキー」ははじめから、「お茶のテーブル」は11日目に前倒し（2026/11/23）
 ADVENT[10].splice(ADVENT[10].indexOf('table_a'), 1); START_FURN.push('table_a'); ADVENT[20].splice(ADVENT[20].indexOf('table_b'), 1); ADVENT[10].unshift('table_b');
 ['wallpaper_d flooring_d', 'curtain_d', 'wall_d', 'table_d', 'sofa_d', 'lamp_d', 'lamp_e sill_d', 'wall_e', 'toys_d', 'outside_d', 'rug_d', 'treebase_d', 'special_b'].forEach((ks, i) => ADVENT[37 + i].push(...ks.split(' ')));
+// おしょうがつのベランダかざり：12/27〜1/3に毎日ひとつ
+['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].forEach((c, i) => ADVENT[38 + i].push('ngarden_' + c));
 export const KUJI_SKIP = [...START_FURN, ...ADVENT.flat()];
 export const advDate = (year, i) => new Date(year, 10, 19 + i);
 // ありがとうのプレゼントの種類
@@ -236,6 +238,12 @@ function applyWall(kind){ kind = kind || 'a'; if (kind === wallKind) return; wal
   set(back, 5 / RW0, 4 / RH); set(frontWall, 5 * RW / RW0, 4, wc); sideWalls.forEach(sw => set(sw, 5 * RD / RW0, 4, wc)); }
 function applyFloor(kind){ kind = kind || 'a'; if (kind === floorKind) return; floorKind = kind; floor.material.map.dispose(); floor.material.map = floorTexOf(kind); floor.material.needsUpdate = true; }
 const OUT_Z = bz - .02, outside = new THREE.Group(); scene.add(outside);
+// 窓の外の季節（朝4時区切り）。開発モードで季節を試すときは KAJI_MD（月*100+日）、時刻は KAJI_HOUR で見立てる
+const mdNow = () => { if (window.KAJI_MD) return window.KAJI_MD; const d = new Date(Date.now() - 4 * 36e5); return (d.getMonth() + 1) * 100 + d.getDate(); };
+const hourNow = () => window.KAJI_HOUR != null ? window.KAJI_HOUR : new Date().getHours() + new Date().getMinutes() / 60;
+const nyOut = () => { const v = mdNow(); return v >= 1226 || v <= 107; };
+const sunriseNow = () => mdNow() === 101 && hourNow() >= 5 && hourNow() < 10; // 元日の朝は初日の出
+const nyeNight = () => mdNow() === 1231 && (hourNow() >= 18 || hourNow() < 4); // 大みそかの夜
 /* ---------- 窓の外：雪の夜の住宅街（空・遠くの山・家なみ・もみの木・柵・街灯・足あと・降る雪） ---------- */
 const OR = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(20261224); // 毎回同じ景色になるように
 // 空（夜と昼）
@@ -252,6 +260,9 @@ const skyNightTex = canvasTex(1024, 768, (g, w, h) => { const l = g.createLinear
   const hz = g.createLinearGradient(0, h * .82, 0, h); hz.addColorStop(0, 'rgba(255,190,140,0)'); hz.addColorStop(1, 'rgba(255,190,140,.22)'); g.fillStyle = hz; g.fillRect(0, h * .82, w, h * .18); });
 const skyDayTex = canvasTex(1024, 768, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#7fa6d8'); l.addColorStop(.6, '#b8cfe8'); l.addColorStop(1, '#e6eef6'); g.fillStyle = l; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 14; i++){ const cx = OR() * w, cy = h * (.1 + OR() * .45), s = 40 + OR() * 70; for (let k = 0; k < 9; k++){ const x = cx + (OR() - .5) * s * 2.2, y = cy + (OR() - .5) * s * .4, r = s * (.35 + OR() * .45); const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,255,255,.55)'); c.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } } });
+const skyDawnTex = canvasTex(1024, 768, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#24306a'); l.addColorStop(.35, '#6a5a9a'); l.addColorStop(.62, '#e8927e'); l.addColorStop(.85, '#f4b48c'); l.addColorStop(1, '#e8b0a0'); g.fillStyle = l; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 160; i++){ const x = OR() * w, y = OR() * h * .25; g.fillStyle = `rgba(255,255,255,${.15 + OR() * .4})`; g.beginPath(); g.arc(x, y, .5 + OR() * .8, 0, 7); g.fill(); }
+  for (let i = 0; i < 8; i++){ const cx = OR() * w, cy = h * (.45 + OR() * .3), s = 50 + OR() * 80; for (let k = 0; k < 7; k++){ const x = cx + (OR() - .5) * s * 2.4, y = cy + (OR() - .5) * s * .25, r = s * (.3 + OR() * .4); const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,170,150,.45)'); c.addColorStop(1, 'rgba(255,170,150,0)'); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } } });
 const sky = new THREE.Mesh(new THREE.PlaneGeometry(300, 110), new THREE.MeshBasicMaterial({ map:skyNightTex, fog:false })); sky.position.set(WX, 22, OUT_Z - 150); outside.add(sky);
 // 遠くの山なみ（2列）
 function ridgeTex(seed, col, cap, haze){ return canvasTex(1024, 256, (g, w, h) => { let r = seed; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; const pts = []; let y = h * .45; for (let x = 0; x <= w; x += 8){ y += (R() - .5) * 18; y = Math.max(h * .12, Math.min(h * .7, y)); pts.push([x, y]); }
@@ -292,7 +303,7 @@ for (const [x, z, h, lit] of [[-3.0, -2.4, 1.7], [3.1, -2.8, 1.8], [-3.6, -4.2, 
 // 町なみ（家・教会・広場のツリー・街灯）
 const roofSnow = std('#f6f8ff', { roughness:.9 });
 // はるか下の町の灯り（家は見えないほど小さく、窓と街灯のつぶが道すじに沿って広がる）
-let riverM = null; const village = new THREE.Group(); village.visible = false; outside.add(village); const vLights = [], puffs = [];
+const xmasPts = []; let riverM = null; const village = new THREE.Group(); village.visible = false; outside.add(village); const vLights = [], puffs = [];
 { const dotTex = canvasTex(64, 64, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.2, 'rgba(255,255,255,.9)'); r.addColorStop(.45, 'rgba(255,255,255,.25)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
   const pts = (arr, color, size, op) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr.flat()), 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ color, size, map:dotTex, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending })); village.add(p); vLights.push(p); return p; };
   // 川（灯りのない、くねった帯）
@@ -324,8 +335,8 @@ let riverM = null; const village = new THREE.Group(); village.visible = false; o
   // クリスマスの広場（色とりどり）と大きなツリー
   for (let i = 0; i < 120; i++){ const a = OR() * 6.28, r = Math.sqrt(OR()) * 1.4; color.push([WX + .6 + Math.cos(a) * r, hY(.6, 27) + .05, OUT_Z - 27 + Math.sin(a) * r]); }
   const tree = []; for (let i = 0; i < 60; i++){ const t = i / 60, a = t * 30; tree.push([WX + .6 + Math.cos(a) * (1 - t) * .35, hY(.6, 27) + .15 + t * 1.3, OUT_Z - 27 + Math.sin(a) * (1 - t) * .35]); }
-  pts(street, '#ffc070', .34, .9); pts(warm, '#ff9a3a', .3, .9); pts(white, '#fff0d8', .26, .85); pts(color, '#ff6a8a', .4, .95); pts(tree, '#8affb0', .32, 1); pts(bridges, '#fff4c8', .4, 1);
-  const star = pts([[WX + .6, hY(.6, 27) + 1.55, OUT_Z - 27]], '#ffe070', 1.1, 1);
+  pts(street, '#ffc070', .34, .9); pts(warm, '#ff9a3a', .3, .9); pts(white, '#fff0d8', .26, .85); xmasPts.push(pts(color, '#ff6a8a', .4, .95), pts(tree, '#8affb0', .32, 1)); pts(bridges, '#fff4c8', .4, 1);
+  const star = pts([[WX + .6, hY(.6, 27) + 1.55, OUT_Z - 27]], '#ffe070', 1.1, 1); xmasPts.push(star);
   // 昼にも見える家並み（灯りの位置に小さな家と雪のつもった屋根。夜は暗く沈む）
   { const src = [...warm, ...white], hs = []; const stp = Math.max(1, src.length / 3600); for (let i = 0; i < src.length; i += stp) hs.push(src[i | 0]);
     const N = hs.length, wallG = new THREE.BoxGeometry(1, 1, 1), roofG = new THREE.ConeGeometry(.74, 1, 4); roofG.rotateY(Math.PI / 4);
@@ -357,6 +368,26 @@ let riverM = null; const village = new THREE.Group(); village.visible = false; o
   for (let i = 0; i < 6000 && f < FN; i++){ const x = (OR() - .5) * 50, dz = 5.6 + OR() * 4; const y = terH(x, dz), top = 2.9 - .44 * (dz - .6) + (OR() - .4) * .45, hh = top - y; if (hh < .7) continue; const s0 = hh / 1.84, wd = s0 * (.95 + OR() * .2);
     q.setFromEuler(e3.set(0, OR() * 6.28, 0)); m4.compose(ps.set(WX + x, y - .1, OUT_Z - dz), q, sc.set(wd, s0, wd)); fi.setMatrixAt(f, m4); f++; }
   fs.count = 0; fi.count = fs.count = f; fi.userData.forest = fs.userData.forest = true; village.add(fi, fs); }
+/* 町の神社（年末年始だけ。クリスマスの広場のあとに鳥居とお社、参道の灯ろう） */
+const KITE_EYE0 = new THREE.Vector3(WX - .2, 3.2, OUT_Z - .6), shrine = new THREE.Group(); shrine.visible = false; village.add(shrine); let shrineLights = null, crowdLights = null;
+{ const sx = -2.5, sdz = 55.6, gy = terH(sx, sdz) + .02, sm = (geo, mat, x, y, z, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; shrine.add(m); return m; };
+  shrine.position.set(WX + sx, gy, OUT_Z - sdz); shrine.scale.setScalar(2.2); shrine.lookAt(KITE_EYE0.x, gy, KITE_EYE0.z); const ver = std('#d0402a', { roughness:.6 }), blk = std('#2a2626'), wall = std('#f4ecdc'), wood = std('#7a4a2e'), roofM = std('#3d5552', { roughness:.7 }), stone = std('#b8b4ac'), sn = std('#f6f8ff', { roughness:.9 });
+  // お社
+  sm(new RoundedBoxGeometry(1.5, .1, 1.0, 2, .03), stone, 0, .05, 0); sm(new THREE.BoxGeometry(1.1, .42, .66), wall, 0, .31, 0);
+  for (const x of [-.52, -.18, .18, .52]) sm(new THREE.CylinderGeometry(.03, .03, .44, 8), ver, x, .32, .34);
+  sm(new THREE.BoxGeometry(1.16, .05, .72), ver, 0, .54, 0); sm(new THREE.BoxGeometry(.36, .3, .02), wood, 0, .27, .335);
+  { const rf = new THREE.ConeGeometry(1, .5, 4); rf.rotateY(Math.PI / 4); const r = sm(rf, roofM, 0, .8, 0); r.scale.set(1.0, 1, .72); const r2 = sm(rf, sn, 0, .9, 0); r2.scale.set(.82, .7, .58); }
+  sm(new THREE.BoxGeometry(.9, .05, .06), blk, 0, 1.05, 0); for (const s2 of [-1, 1]){ const c = sm(new THREE.BoxGeometry(.04, .16, .02), blk, s2 * .44, 1.1, 0); c.rotation.z = s2 * .5; }
+  // 参道と鳥居
+  sm(new THREE.BoxGeometry(.3, .02, 1.6), stone, 0, .01, 1.25); const tz = 1.9;
+  for (const s2 of [-1, 1]) sm(new THREE.CylinderGeometry(.035, .042, .72, 10), ver, s2 * .3, .36, tz);
+  sm(new THREE.BoxGeometry(.72, .04, .05), ver, 0, .58, tz); sm(new THREE.BoxGeometry(.9, .05, .08), blk, 0, .72, tz); sm(new THREE.BoxGeometry(.82, .05, .07), ver, 0, .68, tz); sm(new THREE.BoxGeometry(.86, .025, .1), sn, 0, .76, tz);
+  for (const s2 of [-1, 1]){ const e = sm(new THREE.BoxGeometry(.12, .05, .08), blk, s2 * .47, .735, tz); e.rotation.z = s2 * .25; }
+  // 灯ろうと、初もうでの人の灯り
+  const dotTex = glowTex, lp = [], cp = []; for (let i = 0; i < 6; i++) for (const s2 of [-1, 1]) lp.push([s2 * .22, .14, .55 + i * .28]); for (const s2 of [-1, 1]) lp.push([s2 * .62, .2, .42]); lp.push([0, .45, .34]);
+  for (let i = 0; i < 70; i++){ const t = i / 70; cp.push([(Math.random() - .5) * .16, .05, .5 + t * 2.6 + Math.random() * .05]); }
+  const mk = (arr, c, size, op) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr.flat()), 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ color:c, size, map:dotTex, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending })); p.visible = false; shrine.add(p); return p; };
+  shrineLights = mk(lp, '#ffb860', .5, 1); crowdLights = mk(cp, '#ffe6b0', .22, .85); }
 // 手前の木の柵（雪がのっている）
 { const fenceM = std('#8a6a4e', { roughness:.85 }); const fz = OUT_Z - 4.3;
   for (const z of [0]){ for (let i = 0; i < 26; i++){ const x = WX - 3.2 + i * .26 + (OR() - .5) * .02; const pk = new THREE.Mesh(new RoundedBoxGeometry(.07, .52, .04, 2, .015), fenceM); pk.position.set(x, .58 + .26, fz + z); pk.rotation.z = (OR() - .5) * .06; outside.add(pk); const cap = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), roofSnow); cap.scale.set(1, .5, .9); cap.position.set(x, .58 + .53, fz + z); outside.add(cap); }
@@ -375,13 +406,18 @@ const FPT = {
   dog: [fpTex(E => { E(.5, .64, .18, .17); for (const [x, y] of [[.27, .4], [.42, .25], [.58, .25], [.73, .4]]) E(x, y, .085, .1); for (const [x, y] of [[.42, .1], [.58, .1]]) E(x, y, .03, .04); }), .1, 'walk', .25],
   deer: [fpTex(E => { E(.38, .45, .12, .3, -.12); E(.62, .45, .12, .3, .12); E(.4, .85, .05, .05); E(.6, .85, .05, .05); }), .1, 'line', .3],
   tanuki: [fpTex(E => { E(.5, .64, .17, .15); for (const [x, y] of [[.22, .44], [.34, .26], [.5, .2], [.66, .26], [.78, .44]]) E(x, y, .065, .08); }), .085, 'walk', .16],
+  sheep: [fpTex(E => { E(.38, .48, .11, .24, -.1); E(.62, .48, .11, .24, .1); }), .085, 'walk', .2],
+  shishi: [fpTex(E => { E(.52, .62, .15, .3); E(.36, .2, .08, .1); E(.58, .2, .12, .11); }), .15, 'walk', .3],
 };
+const NY_ONLY = ['sheep', 'shishi']; // お正月だけ来る（ひつじ・獅子舞）
+const stayOf = tr => tr.type === 'shishi' ? 45 : FP_STAY; // 獅子舞はひとしきり舞ったら帰っていく
 const fpGroup = new THREE.Group(); outside.add(fpGroup); const fpMats = {};
 // 日ごとに、9種類の動物から4〜7匹をランダムに選び、道すじもランダム（同じ日は同じ足あと）。
 // 1日（朝4時〜）のうちに1匹ずつやってきて、足あとが少しずつ増えていく。朝いちばんの1匹は夜のうちに来たもの
-function fpPick(day){ const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)((day * 2654435761 >>> 0) % 2147483646 + 1); R(); R(); const types = Object.keys(FPT), n = 4 + ((R() * 4) | 0), out = [];
+function fpPick(day){ const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)((day * 2654435761 >>> 0) % 2147483646 + 1); R(); R(); const types = Object.keys(FPT).filter(k => !NY_ONLY.includes(k)), n = 4 + ((R() * 4) | 0), out = [];
   const times = [0]; for (let i = 1; i < n; i++) times.push((2 + R() * 17) * 36e5); times.sort((a, b) => a - b);
   while (out.length < n){ const t = types[(R() * types.length) | 0]; if (t === 'bird' || out.filter(o => o[0] === t).length < (n > 6 ? 2 : 1)) out.push([t, ((R() * 1e6) | 0) + 1, times[out.length]]); } return out; }
+const fpNY = day => { const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)((day * 40503 >>> 0) % 2147483646 + 7); R(); return [['sheep', ((R() * 1e6) | 0) + 1, (2 + R() * 15) * 36e5], ['shishi', ((R() * 1e6) | 0) + 1, (6 + R() * 8) * 36e5]]; };
 const fpNow = () => { if (window.KAJI_FPNOW != null) return window.KAJI_FPNOW; const d = new Date(); return ((d.getHours() + 20) % 24) * 36e5 + d.getMinutes() * 6e4 + d.getSeconds() * 1e3 + d.getMilliseconds(); };
 /* ===== 庭にやってくる動物（なめらかな体のライン・毛色・関節のある脚） ===== */
 // 背骨にそって太さを変えた輪をつないで、ひとつながりの体を作る（spine: [z, y, 横幅, 高さ, x]、しっぽ側→鼻先）
@@ -398,15 +434,17 @@ function trailAt(tr, d){ const c = tr.cum, P = tr.pts; let lo = 0, hi = c.length
 function fpUpdate(){ const now = fpNow(); let pk = false; try { pk = peek; } catch (e) {}
   for (const tr of fpTrails){ const el = (now - tr.t) / 1000, pre = tr.type === 'bird' ? tr.v * .9 : 0, dS = tr.len * tr.sf, tA = (dS + pre) / tr.v;
     // 庭のまんなかあたりで足を止めて、5分くらいのんびりしてから、また歩いて出ていく
-    let d, idle = -1; if (el < tA) d = el * tr.v - pre; else if (el < tA + FP_STAY){ d = dS; idle = el - tA; } else d = dS + (el - tA - FP_STAY) * tr.v;
+    const ST = stayOf(tr); let d, idle = -1; if (el < tA) d = el * tr.v - pre; else if (el < tA + ST){ d = dS; idle = el - tA; } else d = dS + (el - tA - ST) * tr.v;
     const live = el >= 0 && d < tr.len + pre && pk;
     for (const p of tr.prints) p.m.visible = el >= 0 && p.d <= d; for (const p of tr.iprints || []) p.m.visible = el >= tA + p.t;
-    if (live && !tr.A){ const A = buildAnimal(tr.type); A.g.traverse(o => { o.castShadow = false; }); const bx = new THREE.Box3().setFromObject(A.g), sz = bx.getSize(new THREE.Vector3()); const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), anShadowM); sh.rotation.x = -Math.PI / 2; sh.scale.set(sz.x * 1.6 + .04, sz.z * 1.15 + .02, 1); sh.position.y = .006; A.g.add(sh); tr.A = A; outside.add(A.g); }
+    if (live && !tr.A){ const A = buildAnimal(tr.type); if (tr.type === 'shishi') A.clack = shishiClack; A.g.traverse(o => { o.castShadow = false; }); const bx = new THREE.Box3().setFromObject(A.g), sz = bx.getSize(new THREE.Vector3()); const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), anShadowM); sh.rotation.x = -Math.PI / 2; sh.scale.set(sz.x * 1.6 + .04, sz.z * 1.15 + .02, 1); sh.position.y = .006; A.g.add(sh); tr.A = A; outside.add(A.g); }
     if (!live && tr.A){ outside.remove(tr.A.g); disposeKeep(tr.A.g); tr.A = null; }
     if (tr.A) fpPose(tr, d, idle); } }
 const FP_STAY = 300;
+let clackT = 0; function shishiClack(){ const now = performance.now(); if (!peek || now - clackT < 160) return; clackT = now; try { const c = window.kajiAudio && window.kajiAudio(); if (!c) return; const t0 = c.currentTime, len = .05, buf = c.createBuffer(1, c.sampleRate * len | 0, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * .006));
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 4; g.gain.value = .5; src.connect(f); f.connect(g); g.connect(c.destination); src.start(t0); } catch (e) {} }
 // 滞在中のうろうろ（時間 t での位置のずれと、動いているかどうか）。足あとの事前計算と動物の動きで同じ式を使う
-function wander(tr, t){ const fade = Math.min(1, t / 6, (FP_STAY - t) / 6), w = tr.ws, R0 = (tr.type === 'deer' ? .5 : tr.type === 'bird' || tr.type === 'mouse' ? .18 : .32) * Math.max(0, fade);
+function wander(tr, t){ const fade = Math.min(1, t / 6, (stayOf(tr) - t) / 6), w = tr.ws, R0 = (tr.type === 'deer' ? .5 : tr.type === 'bird' || tr.type === 'mouse' ? .18 : .32) * Math.max(0, fade);
   const f = u => [R0 * (Math.sin(u * .11 + w) * .7 + Math.sin(u * .047 + w * 2) * .5), R0 * (Math.sin(u * .083 + w * 3) * .6 + Math.sin(u * .031 + w) * .4)], [ox, oz] = f(t), [x2, z2] = f(t + .4), vx = x2 - ox, vz = z2 - oz;
   return { ox, oz, vx, vz, sp:Math.hypot(vx, vz) / .4, moving:Math.sin(t * .21 + w) > .15 || fade < 1 }; }
 function fpPose(tr, d, idle = -1){ const A = tr.A, pre = tr.v * .9; let [x, z, dx, dz] = trailAt(tr, d), fly = 0;
@@ -422,13 +460,13 @@ function fpPose(tr, d, idle = -1){ const A = tr.A, pre = tr.v * .9; let [x, z, d
   const ph = d / tr.stride * Math.PI, fr = ((d / tr.stride) % 1 + 1) % 1, hp = fly > 0 ? 0 : Math.sin(fr * Math.PI); A.anim(ph, fr, hp); if (A.look) A.look(0, 0); }
 // のぞくと、毎回かならず動物がやってくる（次の予定の動物を早める。もう予定がなければ追加で呼ぶ）
 let fpEarlyT = 0; function fpEarly(){ clearTimeout(fpEarlyT); fpEarlyT = setTimeout(() => { if (!peek) return; const now = fpNow(), nx = fpTrails.filter(t => t.t > now).sort((a, b) => a.t - b.t)[0];
-    if (!nx){ if (fpTrails.some(t => t.A)) return; const ty = Object.keys(FPT); fpExAdd(fpCur, [ty[(Math.random() * ty.length) | 0], ((Math.random() * 1e6) | 0) + 1, now + 300]); buildFootprints(fpCur); return; }
+    if (!nx){ if (fpTrails.some(t => t.A)) return; const ty = Object.keys(FPT).filter(k => nyOut() || !NY_ONLY.includes(k)); fpExAdd(fpCur, [ty[(Math.random() * ty.length) | 0], ((Math.random() * 1e6) | 0) + 1, now + 300]); buildFootprints(fpCur); return; }
     nx.t = now + 300; fpOvSave(fpCur, nx.idx, nx.t); }, 1500 + Math.random() * 2500);
   // 次に来る動物の形は先に作っておく（来た瞬間にカクッとしないように）
   setTimeout(() => { if (!peek) return; const now = fpNow(), nx = fpTrails.filter(t => t.t > now - 2000).sort((a, b) => a.t - b.t)[0]; if (nx) try { const A = buildAnimal(nx.type); disposeKeep(A.g); } catch (e) {} }, 600); }
 function disposeKeep(g){ g.traverse(o => { if (o.material) [].concat(o.material).forEach(m => m.dispose && m.dispose()); }); }
 function buildFootprints(day){ while (fpGroup.children.length){ const c = fpGroup.children.pop(); c.geometry.dispose(); } for (const tr of fpTrails) if (tr.A){ outside.remove(tr.A.g); disposeKeep(tr.A.g); } fpTrails.length = 0; const ov = fpOvLoad(day);
-  [...fpPick(day), ...fpExLoad(day)].forEach(([type, seed, at0], idx) => { const at = ov[idx] != null ? ov[idx] : at0; const [tex, size, mode, stride] = FPT[type], R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(seed * 7919 + 13);
+  [...fpPick(day), ...(nyOut() ? fpNY(day) : []), ...fpExLoad(day)].forEach(([type, seed, at0], idx) => { const at = ov[idx] != null ? ov[idx] : at0; const [tex, size, mode, stride] = FPT[type], R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(seed * 7919 + 13);
     const mat = fpMats[type] || (fpMats[type] = new THREE.MeshBasicMaterial({ map:tex, transparent:true, opacity:.6, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2 }));
     // 庭を横切る道すじ（はしからはしへ、ゆるく曲がる）
     const side = R() < .5 ? -1 : 1, short = type === 'bird', x0 = side * (short ? .6 + R() * 1.2 : 3.4), x1 = -side * (short ? .2 + R() * 1.4 : 3.4) , z0 = 1.4 + R() * 2.6, z1 = 1.4 + R() * 2.6, cx = (R() - .5) * 2.4, cz = 1.2 + R() * 3;
@@ -441,7 +479,7 @@ function buildFootprints(day){ while (fpGroup.children.length){ const c = fpGrou
       const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 1.2, size * 1.2), mat); m.rotation.set(-Math.PI / 2, 0, Math.atan2(-dx, dz) + (type === 'bird' ? (R() - .5) * .5 : 0)); m.position.set(wx, Math.max(.55, terH(x, z)) + .012, wz); fpGroup.add(m); tr.prints.push({ m, d:cum[i] }); }
     // 滞在中にうろうろした分の足あとも、前もって計算しておく（その時刻になったら見える）
     tr.iprints = []; { const [bx0, bz0] = trailAt(tr, tr.len * tr.sf); let accI = 0, nI = 0, px = 0, pz = 0;
-      for (let t = 0; t <= FP_STAY; t += .2){ const W = wander(tr, t); if (W.moving){ accI += Math.hypot(W.ox - px, W.oz - pz); } px = W.ox; pz = W.oz; if (!W.moving || accI < stride) continue; accI = 0; nI++;
+      for (let t = 0, ST = stayOf(tr); t <= ST; t += .2){ const W = wander(tr, t); if (W.moving){ accI += Math.hypot(W.ox - px, W.oz - pz); } px = W.ox; pz = W.oz; if (!W.moving || accI < stride) continue; accI = 0; nI++;
         const L = Math.hypot(W.vx, W.vz) || 1, ddx = W.vx / L, ddz = W.vz / L, sd = (nI % 2 ? 1 : -1) * wob, x = bx0 + W.ox - ddz * sd, z = bz0 + W.oz + ddx * sd;
         const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 1.2, size * 1.2), mat); m.rotation.set(-Math.PI / 2, 0, Math.atan2(-ddx, ddz)); m.position.set(WX + x, Math.max(.55, terH(x, z)) + .012, OUT_Z - z); fpGroup.add(m); tr.iprints.push({ m, t }); } } }); fpUpdate(); }
 const fpDay = () => { if (window.KAJI_FP != null) return window.KAJI_FP; const d = new Date(Date.now() - 4 * 36e5); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5); };
@@ -453,15 +491,16 @@ const nearN = 40, nearGeo = new THREE.BufferGeometry(), nearPos = new Float32Arr
 nearGeo.setAttribute('position', new THREE.BufferAttribute(nearPos, 3)); const nearSnow = new THREE.Points(nearGeo, new THREE.PointsMaterial({ color:'#ffffff', size:.11, transparent:true, opacity:.85, map:glowTex, depthWrite:false })); outside.add(nearSnow);
 // 窓の外側の桟につもった雪
 { const ls = new THREE.Mesh(new RoundedBoxGeometry(WW - .02, .07, .16, 3, .03), roofSnow); ls.position.set(WX, WY - WH / 2 + .03, bz - .24); outside.add(ls); }
-function outsideTime(night){ fpCheck(); sky.material.map = night ? skyNightTex : skyDayTex; sky.material.needsUpdate = true; ridges[0].material.color.set(night ? '#ffffff' : '#c8d4ee'); ridges[1].material.color.set(night ? '#ffffff' : '#d8e0f2');
-  vLights.forEach(p => p.visible = night); village.children.forEach(c => { if (c.isInstancedMesh && c.userData.forest){ c.material.color.set(night ? '#7a84a8' : '#ffffff'); return; } if (c.isInstancedMesh) c.material.color.set(night ? '#5a6080' : '#ffffff'); if (c.userData.house) c.visible = !night; }); if (riverM) riverM.color.set(night ? '#2a3460' : '#7f9cc4'); }
+function outsideTime(night){ fpCheck(); const sr = sunriseNow(), ny = nyOut(), v = mdNow(); sky.material.map = sr ? skyDawnTex : night ? skyNightTex : skyDayTex; sky.material.needsUpdate = true; ridges[0].material.color.set(sr ? '#e8b4b0' : night ? '#ffffff' : '#c8d4ee'); ridges[1].material.color.set(sr ? '#f0c4b4' : night ? '#ffffff' : '#d8e0f2'); sunG.visible = sr;
+  vLights.forEach(p => p.visible = night); village.children.forEach(c => { if (c.isInstancedMesh && c.userData.forest){ c.material.color.set(night ? '#7a84a8' : '#ffffff'); return; } if (c.isInstancedMesh) c.material.color.set(night ? '#5a6080' : '#ffffff'); if (c.userData.house) c.visible = !night; }); if (riverM) riverM.color.set(night ? '#2a3460' : '#7f9cc4');
+  xmasPts.forEach(p => p.visible = night && !ny); shrine.visible = ny; shrineLights.visible = night && ny; crowdLights.visible = night && (v === 1231 || (v >= 101 && v <= 103)); }
 let fpT = 0;
 function outsideTick(now){ const t = now / 1000; if (peek || now - fpT > 250){ fpT = now; fpCheck(); }
   { const a = snowGeo.attributes.position; for (let i = 0; i < snowN; i++){ let y = a.getY(i) - .01 - (i % 3) * .003; if (y < .6) y = 5.6; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t * 1.1 + i) * .0016); } a.needsUpdate = true; }
   { const a = nearGeo.attributes.position; for (let i = 0; i < nearN; i++){ let y = a.getY(i) - .016; if (y < .7) y = 4.2; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t * .9 + i * 1.7) * .0026); } a.needsUpdate = true; }
-  for (const lt of litTrees) lt.userData.bulbs.forEach((b, i) => { b.visible = Math.sin(t * 2.2 + i * 1.7) > -.6; }); if (village.visible) vLights.forEach((p, i) => { p.material.opacity = .78 + Math.sin(t * 3.1 + i * 1.7) * .17; }); }
+  for (const lt of litTrees) lt.userData.bulbs.forEach((b, i) => { b.visible = Math.sin(t * 2.2 + i * 1.7) > -.6; }); if (village.visible) vLights.forEach((p, i) => { p.material.opacity = nyeNight() ? .97 : .78 + Math.sin(t * 3.1 + i * 1.7) * .17; }); nyTick(now); }
 /* クリスマスの時期（12/25まで、朝4時区切り）は、窓の外の夜空をサンタのそりがときどき横切る */
-const isEve = () => { if (window.KAJI_EVE) return true; const d = new Date(Date.now() - 4 * 36e5), m = d.getMonth(); return (m === 10 && d.getDate() >= 19) || (m === 11 && d.getDate() <= 25); };
+const isEve = () => { if (window.KAJI_EVE) return true; if (window.KAJI_MD) return window.KAJI_MD >= 1119 && window.KAJI_MD <= 1225; const d = new Date(Date.now() - 4 * 36e5), m = d.getMonth(); return (m === 10 && d.getDate() >= 19) || (m === 11 && d.getDate() <= 25); };
 const SL = buildSleigh(), sleigh = SL.root; sleigh.visible = false; sleigh.scale.setScalar(1.6); outside.add(sleigh);
 // そりのうしろのキラキラ
 const trailN = 120, trailGeo = new THREE.BufferGeometry(), trailPos = new Float32Array(trailN * 3).fill(-99); trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
@@ -490,6 +529,38 @@ const sleighTick = () => { const now = performance.now(), on = isEve(); trail.vi
   SL.animate(now);
   trailPos[trailI * 3] = x - slTan.x * .3 * sc + (Math.random() - .5) * .08 * sc; trailPos[trailI * 3 + 1] = y + .06 * sc + (Math.random() - .5) * .08 * sc; trailPos[trailI * 3 + 2] = z - slTan.z * .3 * sc; trailI = (trailI + 1) % trailN; trailGeo.attributes.position.needsUpdate = true;
   if (peek && now - sleighBell > SLPER * .8 && k > .05 && k < .2){ sleighBell = now; try { const c = window.kajiAudio && window.kajiAudio(); if (c) [1568, 1976, 2349, 1976, 1568].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * .11; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + .5); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .55); }); } catch (e) {} } };
+/* ===== お正月の窓の外：町の空にたこ・元日の朝の初日の出・大みそかの除夜の鐘 ===== */
+const kiteTex = kind => canvasTex(128, 160, (g, w, h) => { const bg = ['#fbf3e0', '#f6efe2', '#fff6dc', '#eef4fb', '#fff0e6'][kind]; g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  if (kind === 0){ g.fillStyle = '#d8302a'; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 14, w, 14); g.fillStyle = '#1e1a1a'; g.font = 'bold 92px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('寿', w / 2, h / 2 + 4); }
+  else if (kind === 1){ g.fillStyle = '#d8302a'; g.beginPath(); g.arc(w / 2, h / 2, 40, 0, 7); g.fill(); g.strokeStyle = '#2a4a8a'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); }
+  else if (kind === 2){ const cs = ['#d8302a', '#f2c14e', '#2f8a5a', '#3a6ab8']; for (let i = -4; i < 10; i++){ g.fillStyle = cs[(i + 8) % 4]; g.beginPath(); g.moveTo(i * 30, 0); g.lineTo(i * 30 + 30, 0); g.lineTo(i * 30 + 30 - h * .6, h); g.lineTo(i * 30 - h * .6, h); g.fill(); } }
+  else if (kind === 3){ g.fillStyle = '#2a4a8a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 4; for (let r = 0; r < 6; r++) for (let q = -1; q < 5; q++){ const cx = q * 32 + (r % 2) * 16, cy = r * 30 + 10; for (let k = 1; k <= 3; k++){ g.beginPath(); g.arc(cx, cy, k * 5, Math.PI, 0); g.stroke(); } } g.fillStyle = '#d8302a'; g.beginPath(); g.arc(w / 2, h / 2, 26, 0, 7); g.fill(); }
+  else { g.fillStyle = '#e8402e'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = 'bold 86px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('福', w / 2, h / 2 + 4); g.strokeStyle = '#f2c14e'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12); }
+  g.strokeStyle = 'rgba(60,40,20,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke(); });
+const KITE_EYE = new THREE.Vector3(WX - .2, 3.2, OUT_Z - .6), kites = [];
+for (const [i, x, y, dz] of [[0, -4.6, -2.6, 18], [1, 3.4, -1.2, 21], [2, 7.6, -4.6, 26], [3, -1.2, -9.4, 25], [4, -8.4, -2.2, 33]]){
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body); const geo = new THREE.PlaneGeometry(1.0, 1.25, 6, 6), P = geo.attributes.position; for (let k = 0; k < P.count; k++) P.setZ(k, -(P.getX(k) ** 2) * .3); geo.computeVertexNormals();
+  body.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map:kiteTex(i), side:THREE.DoubleSide, fog:false })));
+  const tails = []; for (const s2 of [-1, 1]){ const tg = new THREE.PlaneGeometry(.09, 1.8, 1, 14); tg.translate(0, -.9, 0); const t = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color:i % 2 ? '#f2c14e' : '#d8302a', side:THREE.DoubleSide, fog:false })); t.position.set(s2 * .42, -.6, 0); body.add(t); tails.push(t); }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3)); const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color:'#4a3a2a', transparent:true, opacity:.45, fog:false })); outside.add(line);
+  const ax = x + (x > 0 ? -2 : 2), adz = dz - 7; g.position.set(WX + x, y, OUT_Z - dz); g.lookAt(KITE_EYE); g.visible = line.visible = false; outside.add(g);
+  kites.push({ g, body, tails, line, y0:y, ph:i * 1.9, anchor:[WX + ax, terH(ax, adz) + .2, OUT_Z - adz], base:tails.map(t => t.geometry.attributes.position.array.slice()) }); }
+// 初日の出（山なみのうしろからのぼる）
+const sunG = new THREE.Group(); sunG.visible = false; outside.add(sunG); sunG.position.set(WX + 9, 0, OUT_Z - 145);
+sunG.add(new THREE.Mesh(new THREE.CircleGeometry(4.4, 48), new THREE.MeshBasicMaterial({ color:'#ffcf8a', fog:false })));
+{ const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:'#ff9a5a', transparent:true, opacity:.9, depthWrite:false, blending:THREE.AdditiveBlending, fog:false })); gl.scale.setScalar(46); sunG.add(gl); }
+// 除夜の鐘：ゴーン…と長くひびく（のぞいている間だけ）
+function joyaBell(){ try { const c = window.kajiAudio && window.kajiAudio(); if (!c) return; const t0 = c.currentTime + .05, out = c.createGain(); out.gain.value = .22; out.connect(c.destination);
+  for (const [r, a, d] of [[1, .5, 9], [1.006, .35, 9], [2.0, .22, 6], [2.76, .16, 4.5], [4.1, .08, 3], [5.4, .06, 2.2], [8.9, .025, 1.2]]){ const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 78 * r; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + .1); } } catch (e) {} }
+let nyChk = 0, srState = null, bellT = 0;
+function nyTick(now){ const t = now / 1000;
+  if (now - nyChk > 2000){ nyChk = now; const sr = sunriseNow(); if (sr !== srState){ srState = sr; outsideTime(isNight); }
+    const on = nyOut() && !isNight; kites.forEach(k => { k.g.visible = k.line.visible = on; });
+    if (sr){ const p = Math.min(1, Math.max(0, (hourNow() - 5.6) / 3.6)); sunG.position.y = 1 + p * 22; } }
+  if (kites[0].g.visible) kites.forEach(k => { k.g.position.y = k.y0 + Math.sin(t * .6 + k.ph) * .28; k.body.rotation.z = Math.sin(t * .9 + k.ph) * .14; k.body.rotation.x = Math.sin(t * .7 + k.ph * 2) * .08;
+    k.tails.forEach((tl, j) => { const a = tl.geometry.attributes.position, b = k.base[j]; for (let q = 0; q < a.count; q++){ const v = -b[q * 3 + 1] / 1.8; a.array[q * 3] = b[q * 3] + Math.sin(t * 3.4 - v * 4 + k.ph + j) * .12 * v; a.array[q * 3 + 2] = Math.sin(t * 2.6 - v * 3 + k.ph) * .1 * v; } a.needsUpdate = true; });
+    const lp = k.line.geometry.attributes.position, c = k.g.position; lp.array.set([c.x, c.y - .3, c.z, ...k.anchor]); lp.needsUpdate = true; });
+  if (peek && nyeNight() && now - bellT > 14000){ bellT = now; joyaBell(); } }
 const winLight = new THREE.PointLight('#9fc4ff', 1.5, 4); winLight.position.set(WX, 2.4, bz + .6); scene.add(winLight);
 const outLight = new THREE.DirectionalLight('#bcd4ff', 1.2); outLight.position.set(WX - 2, 6, OUT_Z + 2); outLight.target.position.set(WX, .6, OUT_Z - 2.5); scene.add(outLight, outLight.target);
 
@@ -1336,6 +1407,39 @@ function gdSnowFamily(){ const g = new THREE.Group();
     addM(m, new THREE.ConeGeometry(.018, .09, 8), M('#f08a3a'), 0, .68, .14, Math.PI / 2); addM(m, new THREE.TorusGeometry(.115, .026, 8, 20), M(c, { roughness:1 }), 0, .58, 0, Math.PI / 2);
     addM(m, new THREE.SphereGeometry(.085, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M(c, { roughness:1 }), 0, .74, 0, -.15); addM(m, new THREE.SphereGeometry(.03, 10, 8), M('#fbfbf6', { roughness:1 }), 0, .83, -.01); };
   one(-.32, 0, 1, '#c8302c', .2); one(.12, -.05, .88, '#3a6ab8', -.15); one(-.08, .28, .55, '#f2c14e', .1); addM(g, new THREE.SphereGeometry(.4, 16, 10), snowMat, -.05, .0, .05, 0, 0, 0, 1.6, .12, 1.1); return g; }
+/* ===== おしょうがつのベランダかざり ===== */
+const snowMound = (g, x, z, r, h = .28) => addM(g, new THREE.SphereGeometry(r, 18, 10), snowMat, x, 0, z, 0, 0, 0, 1, h, 1);
+function gnKadomatsu(){ const g = new THREE.Group(); for (const s of [-1, 1]){ const k = makeDeco('e_kado', .8); k.position.set(s * .24, 0, 0); g.add(k); snowMound(g, s * .24, .02, .2); } return g; }
+function gnShimenawa(){ const g = new THREE.Group(), wd = WOOD('#9a6a3e', '#6a4226'); const straw = M('#ffffff', { map:canvasTex(64, 64, (x, w, h) => { x.fillStyle = '#d8b468'; x.fillRect(0, 0, w, h); x.strokeStyle = '#a8843a'; x.lineWidth = 6; for (let i = -2; i < 4; i++){ x.beginPath(); x.moveTo(i * 24, 0); x.lineTo(i * 24 + 32, h); x.stroke(); } }, [8, 1]), roughness:.95 });
+  for (const s of [-1, 1]){ addM(g, new THREE.CylinderGeometry(.04, .045, .95, 10), wd, s * .5, .475, 0); addM(g, new THREE.SphereGeometry(.05, 10, 6), snowMat, s * .5, .96, 0, 0, 0, 0, 1, .55, 1); snowMound(g, s * .5, 0, .12); }
+  const pts = []; for (let i = 0; i <= 20; i++){ const t = i / 20; pts.push(new THREE.Vector3(-.5 + t, .82 - Math.sin(t * Math.PI) * .12, 0)); } addM(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .04, 10), straw);
+  const zz = new THREE.Shape(); zz.moveTo(0, 0); zz.lineTo(.05, 0); zz.lineTo(.05, -.05); zz.lineTo(.02, -.05); zz.lineTo(.02, -.1); zz.lineTo(.06, -.1); zz.lineTo(.06, -.16); zz.lineTo(.03, -.16); zz.lineTo(.03, -.11); zz.lineTo(-.01, -.11); zz.lineTo(-.01, -.06); zz.lineTo(0, -.06); zz.closePath(); const zg = new THREE.ShapeGeometry(zz), paper = M('#ffffff', { roughness:.7, side:THREE.DoubleSide });
+  for (const x of [-.27, -.09, .09, .27]){ const y = .82 - Math.sin((x + .5) * Math.PI) * .12 - .03; addM(g, zg, paper, x - .025, y, .03); }
+  for (const x of [-.18, 0, .18]){ const y = .82 - Math.sin((x + .5) * Math.PI) * .12 - .03; addM(g, new THREE.CylinderGeometry(.018, .008, .13, 6), M('#d8b468', { roughness:.95 }), x, y - .06, -.01); } return g; }
+function gnSnowKagami(){ const g = new THREE.Group(); addM(g, RB(.56, .12, .5, .05), snowMat, 0, .06, 0); for (const s of [-1, 1]) addM(g, new THREE.SphereGeometry(.12, 10, 6), M('#3f8a3a', { roughness:.7, side:THREE.DoubleSide }), s * .1, .14, -.04, 0, 0, s * .5, 1.2, .1, .7);
+  addM(g, new THREE.SphereGeometry(.2, 24, 14), snowMat, 0, .2, 0, 0, 0, 0, 1, .5, 1); addM(g, new THREE.SphereGeometry(.15, 22, 12), snowMat, 0, .3, 0, 0, 0, 0, 1, .55, 1);
+  const o = makeDeco('e_mikan', .15); o.position.set(0, .36, 0); g.add(o); return g; }
+function gnSnowRabbit(){ const g = new THREE.Group(); addM(g, new THREE.SphereGeometry(.3, 18, 8), snowMat, 0, 0, 0, 0, 0, 0, 1.3, .2, 1);
+  const one = (x, z, s, ry) => { const r = new THREE.Group(); r.position.set(x, .04, z); r.scale.setScalar(s); r.rotation.y = ry; g.add(r); addM(r, new THREE.SphereGeometry(.16, 22, 14), snowMat, 0, .07, 0, 0, 0, 0, 1, .6, 1.35);
+    for (const sx of [-1, 1]){ addM(r, new THREE.SphereGeometry(.02, 10, 8), M('#d8202a', { roughness:.3 }), sx * .07, .12, .14); addM(r, new THREE.SphereGeometry(.05, 10, 6), M('#3f8a3a', { roughness:.6 }), sx * .045, .2, .03, -.5, 0, sx * .3, .45, 1.6, .18); } };
+  one(-.12, 0, 1, .3); one(.2, .1, .7, -.4); return g; }
+function gnHagoita(){ const g = new THREE.Group(); snowMound(g, 0, 0, .3, .25); const h = makeDeco('e_hg0', .5); h.position.set(-.1, .02, 0); h.rotation.set(-.12, .15, .12); g.add(h); const h2 = makeDeco('e_hg1', .44); h2.position.set(.14, .02, -.04); h2.rotation.set(-.12, -.2, -.14); g.add(h2);
+  const sh = new THREE.Group(); sh.position.set(.3, .1, .18); sh.rotation.z = -.4; g.add(sh); addM(sh, new THREE.SphereGeometry(.03, 12, 8), M('#1a1a1a', { roughness:.3 }), 0, 0, 0); ['#d8302a', '#f2c14e', '#3a6ab8', '#2f8a5a'].forEach((c, i) => addM(sh, RB(.03, .12, .004, .002), M(c, { roughness:.8 }), Math.cos(i * 1.57) * .012, .07, Math.sin(i * 1.57) * .012, 0, i * 1.57, 0)); return g; }
+function gnKoma(){ const g = new THREE.Group(); addM(g, new THREE.CylinderGeometry(.32, .34, .04, 24), WOOD('#c89a62', '#8a6236'), 0, .02, 0); const sp = new THREE.Group(); sp.position.set(-.05, .04, 0); g.add(sp); const k = makeDeco('e_koma', .32); sp.add(k);
+  ticker(sp, t => { sp.rotation.y = t * 16; sp.rotation.z = Math.sin(t * 1.7) * .05; sp.rotation.x = Math.cos(t * 1.7) * .05; });
+  const k2 = makeDeco('e_koma', .24); k2.position.set(.22, .05, .12); k2.rotation.set(0, .5, 1.25); g.add(k2);
+  const cp = []; for (let i = 0; i <= 40; i++){ const a = i / 40 * Math.PI * 5, r = .04 + i * .0016; cp.push(new THREE.Vector3(.2 + Math.cos(a) * r, .045, -.14 + Math.sin(a) * r)); } addM(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cp), 80, .006, 5), M('#e8e0d0', { roughness:.9 })); return g; }
+function gnTako(){ const g = new THREE.Group(), wd = WOOD('#a8744a', '#6a4226'); snowMound(g, 0, 0, .28, .25); const t = makeDeco('e_tako', .55); t.position.set(0, .05, 0); t.rotation.set(-.22, 0, .06); g.add(t);
+  addM(g, new THREE.CylinderGeometry(.02, .02, .5, 8), wd, .02, .25, -.12, .35); const sp = new THREE.Group(); sp.position.set(.32, .06, .16); g.add(sp); addM(sp, new THREE.CylinderGeometry(.06, .06, .08, 16), M('#e8e0cc', { roughness:.9 })); for (const y of [-.045, .045]) addM(sp, new THREE.CylinderGeometry(.075, .075, .012, 16), wd, 0, y); return g; }
+function gnSheep(){ const g = new THREE.Group(), wool = M('#f6f1e6', { roughness:1 }), face = M('#4a3a30', { roughness:.6 }), horn = M('#d8c09a', { roughness:.5 }), red = M('#c8302c', { roughness:.8 }), gold = M('#e7b84a', { metalness:.6, roughness:.3 });
+  const cu = new THREE.Group(); g.add(cu); addM(cu, RB(.56, .08, .46, .04), red, 0, .04, 0); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) addM(cu, new THREE.SphereGeometry(.025, 8, 6), gold, x * .27, .06, z * .22);
+  const s = new THREE.Group(); s.position.y = .08; g.add(s);
+  for (const [x, z] of [[-.08, -.1], [.08, -.1], [-.08, .1], [.08, .1]]) addM(s, new THREE.CylinderGeometry(.025, .022, .1, 10), face, x, .05, z);
+  for (let i = 0; i < 26; i++){ const a = i * 2.39996, t = (i / 26) * 2 - 1, r = Math.sqrt(1 - t * t); addM(s, new THREE.SphereGeometry(.07, 12, 10), wool, Math.cos(a) * r * .11, .2 + Math.sin(a) * r * .09, t * .17); }
+  addM(s, new THREE.SphereGeometry(.15, 20, 14), wool, 0, .2, 0, 0, 0, 0, .85, .75, 1.2);
+  const hd = new THREE.Group(); hd.position.set(0, .3, .2); s.add(hd); addM(hd, new THREE.SphereGeometry(.07, 18, 12), face, 0, 0, .03, 0, 0, 0, .9, 1, 1.15); for (const sx of [-1, 1]){ addM(hd, new THREE.SphereGeometry(.012, 8, 6), M('#ffffff'), sx * .035, .02, .09); addM(hd, new THREE.SphereGeometry(.007, 8, 6), M('#111111'), sx * .036, .02, .1); addM(hd, new THREE.TorusGeometry(.04, .014, 8, 16, Math.PI * 1.5), horn, sx * .06, .02, -.01, 0, Math.PI / 2, 0); addM(hd, new THREE.SphereGeometry(.03, 10, 6), face, sx * .08, -.01, .02, 0, 0, sx * .6, 1, .4, .7); }
+  for (let i = 0; i < 5; i++) addM(hd, new THREE.SphereGeometry(.035, 10, 8), wool, (i - 2) * .025, .065, -.01);
+  addM(s, new THREE.TorusGeometry(.09, .012, 8, 20), red, 0, .27, .16, Math.PI / 2 - .3); addM(s, new THREE.SphereGeometry(.025, 10, 8), gold, 0, .22, .25); return g; }
 function kjScale(o, k){ const g = new THREE.Group(); o.scale.setScalar(k); g.add(o); return g; }
 const BUILD = {
   wallpaper:k => swatch('abcd'[k], true), flooring:k => swatch('abcd'[k], false),
@@ -1344,13 +1448,13 @@ const BUILD = {
   curtain:k => curtains('abcd'[k]), wintop:k => winTop('abc'[k]), sill:k => k === 3 ? nySillKagami() : sillDeco('abc'[k]), outside:k => k === 3 ? nySunrise() : outsideDeco('abc'[k]), table:k => k === 3 ? nyKotatsu() : tableSpot('abc'[k]), toys:k => k === 3 ? nyToys() : toys('abc'[k]),
   rug:k => k === 3 ? nyRug() : k === 4 ? plainRug() : rugItem('abc'[k]), treebase:k => k === 3 ? nyMousen() : treeBase('abc'[k]), shelf:k => shelfSpot('abc'[k]), sofa:k => k === 3 ? nyZabuton() : sofaSpot('abc'[k]), lamp:k => k === 3 ? nyAndon() : k === 4 ? nyKadomatsu() : lampSpot('abc'[k]), special:k => k === 1 ? nyNanakusa() : sparkle(),
   plant:k => kjScale([kjMonstera, kjCactus, kjPachira, kjPothos, kjOlive, kjSucculent][k](), 1.35), zakka:k => kjScale([kjBlocks, kjGlobe, kjBooks, kjRadio, kjFishbowl, kjRecord, kjCatCushion][k](), [1.6, 1.5, 1.5, 1.5, 1.7, 1.5, 1.4][k]), seat:k => kjScale([kjBeanbag, kjStool, kjCushions][k](), 1.25), wall2:k => kjScale([kjMirror, kjFlags, kjPhotos, kjSwag, kjMugShelf, kjHato][k](), 1.25),
-  xzakka:k => [xkSled, xkTrain, xkReindeer, xkNutcracker, xkGingerHouse, xkBoot, xkMusicBox, xkLantern, xkPoinsettia, xkAngel, xkGiftPile, xkWhiteTree][k](), garden:k => kjScale([gdLantern, gdFeeder, gdWoodpile, gdSnowBear, gdLitPine, gdMailbox, gdBench, gdStreetLamp][k](), .85), xgarden:k => kjScale([gdReindeer, gdArch, gdSnowFamily, gdXTree][k](), .85),
+  xzakka:k => [xkSled, xkTrain, xkReindeer, xkNutcracker, xkGingerHouse, xkBoot, xkMusicBox, xkLantern, xkPoinsettia, xkAngel, xkGiftPile, xkWhiteTree][k](), garden:k => kjScale([gdLantern, gdFeeder, gdWoodpile, gdSnowBear, gdLitPine, gdMailbox, gdBench, gdStreetLamp][k](), .85), xgarden:k => kjScale([gdReindeer, gdArch, gdSnowFamily, gdXTree][k](), .85), ngarden:k => kjScale([gnKadomatsu, gnShimenawa, gnSnowKagami, gnSnowRabbit, gnHagoita, gnKoma, gnTako, gnSheep][k](), [.85, .8, 1.0, 1.0, 1.0, 1.1, 1.0, 1.15][k]),
   xwall:k => kjScale([xkHollyGarland, xkStockingGarland, xkCards, xkBells, xkPineWreath][k](), 1.1),
 };
 function buildFurn(key){ const it = FURN_BY[key]; if (!it) return null; const g = BUILD[it.slot](it.k); g.userData.key = key; return g; }
 // 置き場所：[x, y, z, 向き]
 const ANCHOR = { fireplace:[FPX, 0, bz], stockings:[FPX, FPH, bz], mantel:[FPX, FPH + .12, bz + .2], wall:[FPX, FPH + .2, bz + .05], curtain:[WX, WY, bz], wintop:[WX, WY + WH / 2 + .2, bz + .3], sill:[WX, WY - WH / 2 - .12, bz], outside:[WX + .15, .6, bz - .02 - 2.7],
-  table:[1.05, 0, -.55], toys:[.05, 0, .95], rug:[.15, 0, .35], shelf:[-RW / 2 + .32, 0, .8, Math.PI / 2 - .6], sofa:[RW / 2 - .1, 0, .75, -Math.PI / 2 + .2], lamp:[1.98, 0, -1.55], plant:[-1.9, 0, -1.6], zakka:[.9, 0, .55], xzakka:[-.4, 0, .9], xwall:[1.2, 1.95, bz + .05], seat:[-.95, 0, 1.0], garden:[WX + .7, .6, OUT_Z - 2.5], xgarden:[WX - .8, .6, OUT_Z - 3.1], wall2:[1.35, 1.9, bz + .05], treebase:null, special:null, wallpaper:null, flooring:null, topper:null, treelights:null, garland:null };
+  table:[1.05, 0, -.55], toys:[.05, 0, .95], rug:[.15, 0, .35], shelf:[-RW / 2 + .32, 0, .8, Math.PI / 2 - .6], sofa:[RW / 2 - .1, 0, .75, -Math.PI / 2 + .2], lamp:[1.98, 0, -1.55], plant:[-1.9, 0, -1.6], zakka:[.9, 0, .55], xzakka:[-.4, 0, .9], xwall:[1.2, 1.95, bz + .05], seat:[-.95, 0, 1.0], garden:[WX + .7, .6, OUT_Z - 2.5], xgarden:[WX - .8, .6, OUT_Z - 3.1], ngarden:[WX + .3, .6, OUT_Z - 2.2], wall2:[1.35, 1.9, bz + .05], treebase:null, special:null, wallpaper:null, flooring:null, topper:null, treelights:null, garland:null };
 const NEEDS_FP = { stockings:1, mantel:1 };
 const mounted = {};
 function disposeG(o){ o.traverse(m => { if (m.isMesh || m.isPoints){ m.geometry && m.geometry.dispose(); } }); }
@@ -1533,7 +1637,7 @@ function zoomTo(id){ const o = placed.find(x => x.userData.id === id) || gifts.f
 let peek = false;
 // 遠くほどかすむ空気（町が遠く、大きく見えるように）。のぞいている間だけ
 const peekFog = new THREE.FogExp2('#1c2648', .012);
-function peekWindow(){ if (zoomed || view || !GARDEN()) return; peek = true; opts.onPeek && opts.onPeek(true); peekFog.color.set(isNight ? '#1c2446' : '#cfd9e8'); scene.fog = peekFog; village.visible = true; oldTrees.visible = false; fpCheck(); fpEarly(); const px = WX, toP = new THREE.Vector3(px - .2, 3.2, OUT_Z - .6), toL = new THREE.Vector3(px, -16, OUT_Z - 27);
+function peekWindow(){ if (zoomed || view || !GARDEN()) return; peek = true; opts.onPeek && opts.onPeek(true); peekFog.color.set(isNight ? '#1c2446' : '#cfd9e8'); scene.fog = peekFog; village.visible = true; oldTrees.visible = false; fpCheck(); fpEarly(); const px = WX, toP = new THREE.Vector3(px - .2, 3.2, OUT_Z - .6), toL = new THREE.Vector3(px, sunriseNow() ? -8 : -16, OUT_Z - 27); nyChk = 0; bellT = 0;
   zoom = { t0:performance.now(), fromP:camera.position.clone(), fromL:camLook(), toP, toL, dur:800, fromF:camera.fov, toF:Math.min(78, 52 / Math.min(1, camera.aspect + .25)) }; zoomed = true; if (window.kajiToast && !editOn) setTimeout(() => { if (peek && !editOn) { let n = 0; try { n = +(localStorage.getItem('kaji_peekhint') || 0); if (n < 3) localStorage.setItem('kaji_peekhint', n + 1); } catch (e) {} if (n < 3) window.kajiToast('左下の「おへや」でもどれるよ'); } }, 900); }
 function zoomOut(){ if (!zoomed) return; zoomed = false; const wasPeek = peek; peek = false; if (wasPeek) opts.onPeek && opts.onPeek(false); if (wasPeek) scene.fog = null; if (wasPeek) setTimeout(() => { if (!peek) village.visible = false; }, 600); const keepP = camera.position.clone(), keepL = camLook(), keepF = camera.fov; camera.fov = 32; placeCamera(); const toP = camera.position.clone(); camera.position.copy(keepP); camera.lookAt(keepL); zoom = { t0:performance.now(), fromP:keepP, fromL:keepL, toP, toL:target.clone(), dur:550, end:true, ...(wasPeek ? { fromF:keepF, toF:32 } : {}) }; if (wasPeek){ camera.fov = keepF; camera.updateProjectionMatrix(); } }
 function stepZoom(now){ if (!zoom) return; const t = Math.min(1, (now - zoom.t0) / zoom.dur), k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;

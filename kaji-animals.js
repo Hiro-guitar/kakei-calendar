@@ -213,6 +213,23 @@ const DEFS = {
       color:(p, tag, n) => tag === 'tail' || tag === 'foot' ? PK : n[1] < -.3 ? WH : tag === 'muzzle' && p[2] > .082 ? PK : mix(OR, '#7a5236', n[1] * .4),
       extras:(bs) => { eyesOn(bs.head, .01, .004, .018, .0045, '#080404'); for (const s of [-1, 1]) earOn(bs.head, s * .009, .01, -.002, .009, .013, OR, PK, -s * .5, -.1, s * .4); whisk(bs.head, -.004, .033, .03); },
       gait:'hop', hopH:.012, scale:1.35 }; },
+  // ひつじ（お正月）：もこもこの毛は、体にのせた毛玉で。顔と脚はこげ茶
+  sheep(){ const a = { hip:[-.17, .36], chest:[.15, .37],
+      neck:[[.2, .42, .06], [.25, .46, .055], [.28, .48, .05]], head:{ j:[.28, .48], parts:[[.31, .48, .052, .058, .066, 'face'], [.35, .455, .038, .04, .048, 'face']], cones:[[.35, .462, .034, .405, .442, .02, 'muzzle']] },
+      tail:[[-.25, .39, .03], [-.29, .36, .028], [-.3, .34, .012]], tailK:.03,
+      front:{ x:.055, j:[[.15, .32, .032], [.16, .19, .016], [.155, .05, .013], [.17, .006, .014]], m:[.15, .29], mr:[.04, .07, .05], k:.014 },
+      hind:{ x:.06, j:[[-.18, .32, .034], [-.13, .19, .018], [-.2, .06, .013], [-.185, .006, .014]], m:[-.17, .27], mr:[.045, .075, .06], k:.014 } };
+    a.body = [[-.27, .37, .06, .065, 0, 'hip', 'hip'], [-.19, .37, .12, .12, 0, 'hip', 'hip'], [-.05, .365, .13, .13, 0, 'hip', 'belly'], [.08, .37, .125, .13, 0, 'chest', 'chest'], [.17, .39, .1, .11, 0, 'chest', 'chest'], [.23, .44, .065, .07, 0, 'neck', 'neck'], [.27, .47, .055, .058, 0, 'neck2', 'neck'], [.29, .48, .05, .05, 0, 'head', 'head']];
+    const q = quadruped(a), WL = '#efe8da', DK = '#3e3028';
+    return { ...q, k:.05, res:96,
+      color:(p, tag, n) => tag === 'face' || tag === 'muzzle' || tag === 'foot' || tag === 'leg' || (tag === 'upper' && p[1] < .26) ? (tag === 'muzzle' && p[2] > .4 ? '#1e1610' : DK) : mix(WL, '#d8cfbe', furN(p[0] * 30, p[1] * 30, p[2] * 30) * .5),
+      extras:(bs) => { const wool = new THREE.MeshStandardMaterial({ color:'#f4efe4', roughness:1 }), sg = new THREE.SphereGeometry(1, 10, 8);
+        const put = (bone, bp, x, y, z, r) => { const m = new THREE.Mesh(sg, wool); m.scale.setScalar(r); m.position.set(x - bp[0], y - bp[1], z - bp[2]); m.castShadow = true; bs[bone].add(m); };
+        for (let i = 0; i < 64; i++){ const t = (i + .5) / 64, z = -.27 + t * .45, a = i * 2.39996, ph = Math.sin(Math.PI * Math.min(1, (t + .08) / 1.0)), rx = .125 * (.55 + .45 * ph), ry = .125 * (.55 + .45 * ph), ang = a % (Math.PI * 2); if (Math.sin(ang) < -.55) continue;
+          const x = Math.cos(ang) * rx, y = .37 + Math.sin(ang) * ry; put(z < -.02 ? 'hip' : 'chest', z < -.02 ? [0, .36, -.17] : [0, .37, .15], x, y, z, .045 + furN(i, 3) * .02); }
+        for (let i = 0; i < 7; i++){ const a = i / 7 * Math.PI * 2; put('neck', [0, .42, .2], Math.cos(a) * .055, .43 + Math.sin(a) * .05, .21, .035); }
+        for (let i = 0; i < 6; i++) put('head', [0, .48, .28], (i % 3 - 1) * .025, .535 + (i > 2 ? .012 : 0), .29 - (i > 2 ? .02 : 0), .028);
+        eyesOn(bs.head, .038, .012, .05, .009, '#1a1208'); for (const s of [-1, 1]) earOn(bs.head, s * .045, .022, -.012, .016, .055, DK, '#c8a898', -s * 1.45, -.15, s * .35); }, gait:'walk', swing:.34 }; },
   bird(){ const bones = [{ name:'root', parent:null, p:[0, 0, 0] }, { name:'body', parent:'root', p:[0, .05, 0] }, { name:'head', parent:'body', p:[0, .07, .03] }, { name:'tail', parent:'body', p:[0, .05, -.03] }];
     const prims = [{ t:'e', c:[0, .05, 0], r:[.025, .025, .036], bone:'body', tag:'back' }, { t:'e', c:[0, .044, .014], r:[.024, .023, .026], bone:'body', tag:'breast' },
       { t:'e', c:[0, .076, .038], r:[.019, .019, .021], bone:'head', tag:'head' }, { t:'c', a:[0, .073, .056], b:[0, .07, .068], r1:.006, r2:.0012, bone:'head', tag:'beak', k:.003 },
@@ -226,8 +243,35 @@ const DEFS = {
 
 /* 皮膚と骨は1回作ったらとっておく（同じ動物は形を使い回す） */
 const CACHE = {};
-export const ANIMAL_TYPES = Object.keys(DEFS);
-export function buildAnimal(type){ const def = DEFS[type](), A = assemble(def, def.extras, type), g = A.g, bs = A.bs; if (def.scale) bs.root.scale.setScalar(def.scale);
+export const ANIMAL_TYPES = [...Object.keys(DEFS), 'shishi'];
+/* 獅子舞（お正月）：赤い獅子頭とみどりの唐草の布。中にふたり入っていて、足が4本見える。歩きながら口をカチカチ */
+function buildShishi(){ const g = new THREE.Group(), root = new THREE.Group(); g.add(root); const S = (c, o = {}) => new THREE.MeshStandardMaterial({ color:c, roughness:.5, ...o });
+  const red = S('#c41e24', { roughness:.28, metalness:.1 }), blk = S('#1a1414', { roughness:.35 }), gold = S('#e8b830', { roughness:.25, metalness:.6 }), wht = S('#f8f4ea', { roughness:.4 }), tabi = S('#f4f2ec', { roughness:.8 }), pant = S('#2a3a6a', { roughness:.9 });
+  const add = (par, geo, mat, x, y, z, sx = 1, sy = sx, sz = sx) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; par.add(m); return m; };
+  const cloth = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#2f7a4a'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#f4f0e2'; x.lineWidth = 5; x.lineCap = 'round';
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++){ const cx = i * 48 + (j % 2) * 24, cy = j * 46; x.beginPath(); for (let k = 0; k < 40; k++){ const a = k / 40 * Math.PI * 3.2, r = 3 + k * .45; const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 1); return t; })();
+  // 布の胴体（上半分の筒。すそは少し広がる）
+  const bodyG = new THREE.CylinderGeometry(.21, .26, .82, 22, 10, true, -Math.PI * .62, Math.PI * 1.24); bodyG.rotateX(Math.PI / 2); const bp = bodyG.attributes.position, b0 = bp.array.slice();
+  const body = add(root, bodyG, new THREE.MeshStandardMaterial({ map:cloth, roughness:.9, side:THREE.DoubleSide }), 0, .5, -.12); body.rotation.z = Math.PI;
+  add(root, new THREE.TorusGeometry(.2, .018, 6, 20, Math.PI * 1.2), wht, 0, .5, .28).rotation.set(0, 0, Math.PI * -.1 + Math.PI);
+  // 獅子頭
+  const head = new THREE.Group(); head.position.set(0, .58, .34); head.scale.setScalar(1.25); root.add(head);
+  add(head, new THREE.SphereGeometry(.15, 22, 16), red, 0, .02, 0, 1, .82, 1); add(head, new THREE.SphereGeometry(.09, 16, 12), red, 0, -.01, .1, 1.05, .8, 1);
+  for (const s of [-1, 1]){ add(head, new THREE.SphereGeometry(.042, 14, 10), gold, s * .065, .06, .1); add(head, new THREE.SphereGeometry(.02, 10, 8), blk, s * .068, .065, .135); add(head, new THREE.SphereGeometry(.05, 12, 8), blk, s * .07, .12, .07, 1.2, .35, .6); add(head, new THREE.SphereGeometry(.045, 10, 8), red, s * .14, .08, -.02, .4, 1, .8); }
+  add(head, new THREE.SphereGeometry(.03, 12, 8), gold, 0, .01, .18, 1.4, .8, 1); for (let i = 0; i < 7; i++) add(head, new THREE.BoxGeometry(.02, .022, .012), wht, (i - 3) * .024, -.07, .165);
+  for (let i = 0; i < 9; i++){ const a = i / 9 * Math.PI - Math.PI / 2; add(head, new THREE.SphereGeometry(.032, 8, 6), blk, Math.sin(a) * .13, .1 + Math.cos(a) * .03, -.08 - Math.cos(a) * .03); }
+  const jaw = new THREE.Group(); jaw.position.set(0, -.07, .02); head.add(jaw); add(jaw, new THREE.SphereGeometry(.1, 16, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), red, 0, .0, .06, 1, .5, 1.15); for (let i = 0; i < 6; i++) add(jaw, new THREE.BoxGeometry(.02, .02, .012), wht, (i - 2.5) * .024, .008, .165);
+  // 足（前の人・うしろの人）
+  const legs = []; for (const [z, sh] of [[.2, 0], [-.4, Math.PI]]) for (const s of [-1, 1]){ const hip = new THREE.Group(); hip.position.set(s * .07, .34, z); root.add(hip); add(hip, new THREE.CylinderGeometry(.035, .03, .28, 10), pant, 0, -.14, 0); const kn = new THREE.Group(); kn.position.y = -.28; hip.add(kn); add(kn, new THREE.CylinderGeometry(.026, .024, .05, 8), tabi, 0, -.025, 0); add(kn, new THREE.BoxGeometry(.05, .03, .1), tabi, 0, -.045, .025); legs.push({ hip, ph:sh + (s > 0 ? Math.PI : 0) }); }
+  const ret = { g, mode:'walk', hopH:0, clack:null };
+  let shut = true; ret.anim = ph => { const t = performance.now() / 1000; for (const L of legs){ const p = ph + L.ph; L.hip.rotation.x = Math.sin(p) * .45; L.hip.position.y = .34 + Math.max(0, Math.cos(p)) * .02; }
+    root.position.y = Math.abs(Math.sin(ph)) * .02; head.position.y = .58 + Math.sin(t * 5.2) * .025; head.rotation.z = Math.sin(t * 2.1) * .12;
+    const op = Math.sin(t * 9) > .55; jaw.rotation.x = op ? .38 : 0; if (!op && !shut && ret.clack) ret.clack(); shut = !op;
+    for (let i = 0; i < bp.count; i++){ const z0 = b0[i * 3 + 2]; bp.array[i * 3] = b0[i * 3] + Math.sin(t * 3 + z0 * 7) * .012; } bp.needsUpdate = true; };
+  ret.look = (y, p) => { head.rotation.y = y * .5; head.rotation.x = (p || 0) * .4; };
+  ret.anim(0); return ret; }
+export function buildAnimal(type){ if (type === 'shishi') return buildShishi(); const def = DEFS[type](), A = assemble(def, def.extras, type), g = A.g, bs = A.bs; if (def.scale) bs.root.scale.setScalar(def.scale);
   const y0 = {}; for (const [k, b] of Object.entries(bs)) y0[k] = b.position.y;
   // 歩く：左後ろ→左前→右後ろ→右前の順に脚を出す。上の骨を前後に振り、前へ運ぶ間は下の関節を曲げて足を持ち上げる
   const OFF = { lh:0, lf:Math.PI * .5, rh:Math.PI, rf:Math.PI * 1.5 }, sw = def.swing || .42;
